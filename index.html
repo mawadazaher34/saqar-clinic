@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز مواعيد العيادة</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- استدعاء مكتبات Firebase الضرورية -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <!-- هذا السطر هو الذي يربط ملف المانيفيست بصفحتك -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- يفضل أيضاً إضافة هذه الوسوم لضمان ظهور أيقونة التطبيق بشكل صحيح -->
+    <meta name="theme-color" content="#2196F3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+<body>
+<div class="clinic-info">
+    
+    <p><strong>العنوان:</strong> طنطا، شارع حسن رضوان، بجوار كريز للحلويات</p>
+    <p><strong>تليفون العيادة:</strong> 0403314891</p>
+    <p><strong>للتواصل السريع:</strong> 01143907195</p>
+</div>
+    <div class="container">
+        <h2>حجز موعد جديد</h2>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>الاسم بالكامل:</label>
+                <input type="text" id="patientName" required placeholder="أدخل اسمك ثلاثي">
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف:</label>
+                <input type="tel" id="patientPhone" required placeholder="01xxxxxxxxx">
+            </div>
+            
+            <div class="form-group">
+                <label>تاريخ الحجز:</label>
+                <!-- وضعت id هنا لنميزه ونمنع التواريخ السابقة بالكود -->
+                <input type="date" id="bookingDate" required>
+            </div>
+            
+            <button type="submit">تأكيد الحجز</button>
+        </form>
+
+        <!-- منطقة إظهار النتيجة للمريض بعد الحجز -->
+        <div id="resultMessage" class="result" style="display: none;"></div>
+
+        <hr>
+
+        <!-- قسم إلغاء الحجز -->
+        <h3>إلغاء حجز قائم</h3>
+        <div class="form-group">
+            <label>رقم الهاتف المستخدم في الحجز:</label>
+            <input type="tel" id="cancelPhone" placeholder="01xxxxxxxxx">
+        </div>
+        <button id="cancelBtn" class="btn-danger">إلغاء الحجز</button>
+        <!-- زرار للانتقال لصفحة تتبع الدور الجديدة -->
+<a href="track.html" style="display: block; text-align: center; background-color: #28a745; color: white; padding: 12px 20px; border-radius: 6px; font-weight: bold; text-decoration: none; margin-top: 15px; font-size: 16px;">🔍 اضغط هنا لمتابعة دورك المباشر لايف</a>
+        
+    </div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="patient.js"></script>
+</body>
+</html>
