@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تتبع دورك المباشر - العيادة</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px; direction: rtl; }
+        .track-container { max-width: 450px; margin: 40px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
+        h2 { color: #333; margin-bottom: 20px; }
+        input[type="tel"] { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; text-align: center; }
+        .btn-search { background-color: #007bff; color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
+        .btn-search:hover { background-color: #0056b3; }
+        
+        .live-section { display: none; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-top: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .live-section h3 { margin-top: 0; color: #222; font-size: 18px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+        .stats-grid { display: flex; justify-content: space-around; gap: 10px; margin-top: 15px; }
+        .stat-item p { margin: 0; font-size: 13px; color: #666; }
+        .stat-item span { font-size: 28px; font-weight: bold; display: block; margin-top: 5px; }
+        
+        #myNumberDisplay { color: #007bff; }
+        #currentDoctorTurn { color: #28a745; }
+        #waitingCount { color: #dc3545; }
+        .footer-text { font-size: 12px; color: #999; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="track-container">
+        <h2>🔍 استعلام وتتبع الدور المباشر</h2>
+        <p>أدخل رقم الهاتف المسجل به الحجز لمتابعة دورك لايف من البيت</p>
+        
+        <input type="tel" id="searchPhone" placeholder="اكتب رقم الهاتف هنا...">
+        <button class="btn-search" id="searchBtn">استعلام عن دوري</button>
+
+        <a href="index.html" style="display: block; text-align: center; background-color: #6c757d; color: white; padding: 12px 20px; border-radius: 6px; font-weight: bold; text-decoration: none; margin-top: 10px; font-size: 16px;">🏠 العودة للصفحة الرئيسية</a>
+
+        <div id="liveTurnSection" class="live-section">
+            <h3>📊 حالة دورك الآن بالعيادة</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <p>دورك أنت:</p>
+                    <span id="myNumberDisplay">0</span>
+                </div>
+                <div class="stat-item">
+                    <p>الدور الحالي بالداخل:</p>
+                    <span id="currentDoctorTurn">..</span>
+                </div>
+                <div class="stat-item">
+                    <p>متبقي أمامك:</p>
+                    <span id="waitingCount">0</span>
+                </div>
+            </div>
+            <p class="footer-text">الأرقام تتحدث تلقائياً بدون حاجة لعمل ريفريش.</p>
+        </div>
+    </div>
+
+    <!-- مكتبات الفايربيز المضمونة -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- مكتبات الفايربيز المضمونة -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- ربط ملف الجافا سكريبت الجديد -->
+    <script src="track.js"></script>
+</body>
+</html>
+<link rel="manifest" href="manifest.json">
